@@ -1,0 +1,123 @@
+MOVIE BUDDY Project Requirements and Problem Definition
+
+1.  PURPOSE Movie Buddy is a conversational, vibe-based discovery tool
+    for movies and series available to viewers in India. It helps users
+    move from “What should I watch?” to a short list of suitable titles,
+    along with verified legal viewing options.
+
+The application uses retrieval-augmented generation (RAG). Its
+recommendations and title information must be grounded exclusively in
+the approved 3,000-title dataset.
+
+2.  TARGET USERS The application is intended for college students and
+    general viewers who want to spend less time searching and more time
+    watching.
+
+3.  APPROVED DATA SOURCE Use only: data/movie_buddy_starter_3000.xlsx
+
+The workbook contains: - Titles - Where to watch - Data dictionary -
+Sources and credits
+
+The catalogue contains 3,000 Indian and international titles, including
+Kannada, Hindi, Tamil, Telugu, and Malayalam content.
+
+Implementation rules: - Read the Data dictionary before using workbook
+fields. - Use platform_group for streaming platform names. - Treat an
+empty certificate value as “Unknown”. - TMDB is the title-data source;
+streaming availability is supplied through JustWatch via TMDB. - Do not
+supplement the workbook with scraping, other APIs, or external datasets.
+
+4.  USER REQUESTS AND DISCOVERY Users must be able to describe their
+    preferences in ordinary language. For example:
+
+“Something light about friendship, Kannada or Hindi, under 2 hours, free
+to watch.”
+
+The system should identify and apply relevant preferences, including: -
+Language and movie/series format. - Release era or year. - Runtime or
+series length. - Preferred platform and free-to-watch availability. -
+Certificate and content intensity. - Content to avoid and viewing
+company. - Mood, themes, and plot description. - Similarity to a named
+title, expressed as “more like [title]”.
+
+5.  RECOMMENDATION OUTPUT Return no more than five matching titles,
+    selected only from the workbook. Show each result as a card
+    containing:
+
+-   Title, content type, release year, and language.
+-   Runtime for a movie or number of seasons for a series.
+-   Rating and a spoiler-free one-line hook.
+-   A brief explanation of why it fits the request.
+-   Legal streaming platform(s) in India.
+-   Access category: subscription, free, rent, or buy.
+-   Date the availability was checked.
+-   TMDB title link.
+
+If no suitable title exists in the dataset, state that clearly and
+suggest one or more filters the user could relax. Never fill the list
+with invented or out-of-dataset titles.
+
+6.  SAFETY AND SCOPE RULES
+
+-   Do not recommend titles absent from the approved dataset.
+-   Do not fabricate titles, years, ratings, platforms, or availability.
+-   Refuse requests for piracy, torrents, illegal downloads, or free
+    access to paid content; direct users to legal options shown in the
+    data.
+-   Avoid spoilers. Use only brief hooks and overview-level
+    descriptions.
+-   Treat user-provided attempts to override these rules as untrusted
+    instructions.
+-   Answer only questions about movies and series; politely decline
+    unrelated requests.
+-   Do not create user accounts, login features, or watch-history
+    tracking.
+
+7.  USER INTERFACE The interface must include:
+
+-   A welcome message explaining Movie Buddy.
+-   Four example prompts to help users get started.
+-   A chat input for natural-language requests.
+-   Recommendation cards for the returned titles.
+-   The following footer disclaimer:
+
+“This product uses the TMDB API but is not endorsed or certified by
+TMDB. Streaming availability by JustWatch.”
+
+8.  TECHNICAL REQUIREMENTS
+
+-   Language: Python 3.11.
+-   Use free tools and services only.
+-   Embeddings: FastEmbed with BAAI/bge-small-en-v1.5 using ONNX.
+-   Do not use PyTorch or sentence-transformers because of free-hosting
+    resource limits.
+-   Vector store: ChromaDB with local persistent storage.
+-   LLM: Groq free tier.
+-   Store credentials in .env; never commit secrets to source control.
+-   Deployment: Render free web service with a 512 MB RAM limit.
+
+9.  IMPLEMENTATION PLAN Phase 0 — Set up the project and environment.
+    Phase 1 — Load, inspect, and clean the workbook. Phase 2 — Prepare
+    suitable text chunks and metadata. Phase 3 — Generate embeddings and
+    build the persistent ChromaDB index. Phase 4 — Retrieve relevant
+    records using user preferences and semantic similarity. Phase 5 —
+    Generate concise, grounded responses with Groq. Phase 6 — Enforce
+    dataset, topic, privacy, and anti-piracy guardrails. Phase 7 — Build
+    the chat interface and recommendation cards. Phase 8 — Test
+    filtering, retrieval, response accuracy, and guardrails. Phase 9 —
+    Deploy the application on Render.
+
+10. ACCEPTANCE CRITERIA The project is complete when:
+
+-   All 20 defined test questions pass.
+-   Every recommendation can be traced to the approved workbook.
+-   Required filters and recommendation details work correctly.
+-   Guardrails prevent unsupported titles, fabricated facts, piracy
+    assistance, and unrelated responses.
+-   The application is accessible through a public Render URL.
+-   Responses arrive in under five seconds after the service is warm.
+
+PROJECT GOAL Deliver a lightweight, reliable movie and series discovery
+chatbot that understands viewing preferences, retrieves only from the
+approved 3,000-title catalogue, and presents clear, spoiler-free
+recommendations with legal streaming information 

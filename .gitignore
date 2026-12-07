@@ -1,0 +1,22 @@
+# Python environment
+.venv/
+.venv312/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment variables
+.env
+.env.*
+
+# Frontend dependencies
+node_modules/
+dist/
+
+# IDE
+.vscode/
+# Generated vector database
+data/chroma/

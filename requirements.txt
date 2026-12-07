@@ -1,0 +1,22 @@
+# Core data & environment
+openpyxl>=3.1.2
+pandas==2.2.3
+numpy==1.26.4
+python-dotenv>=1.0.1
+
+# Embeddings (ONNX only - NO PyTorch or sentence-transformers)
+fastembed>=0.3.6
+onnxruntime==1.19.2
+
+# Vector database (local persistent)
+chromadb==0.5.4
+
+# LLM (Groq free tier)
+groq>=0.11.0
+
+# Web backend & UI
+fastapi>=0.115.0
+uvicorn>=0.30.0
+
+# Testing
+pytest>=8.3.0
